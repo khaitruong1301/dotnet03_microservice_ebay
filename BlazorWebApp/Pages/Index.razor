@@ -1,0 +1,360 @@
+﻿@page "/"
+
+<PageTitle>Sản phẩm</PageTitle>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0">Các sản phẩm nổi bật</h1>
+            <p class="text-muted mb-0">Giao diện mẫu dùng Bootstrap 5 (thuần HTML + BS, không CSS bổ sung)</p>
+        </div>
+        <div class="d-flex gap-2">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Tìm sản phẩm..." aria-label="Search" />
+                <button class="btn btn-outline-secondary" type="button">Tìm</button>
+            </div>
+            <select class="form-select" style="width: 180px;">
+                <option selected>Sắp xếp: Mới nhất</option>
+                <option>Giá: thấp → cao</option>
+                <option>Giá: cao → thấp</option>
+                <option>Đánh giá</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-auto">
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-primary">Tất cả</span>
+                <span class="badge bg-outline-primary text-dark border">Điện tử</span>
+                <span class="badge bg-outline-primary text-dark border">Thời trang</span>
+                <span class="badge bg-outline-primary text-dark border">Gia dụng</span>
+                <span class="badge bg-outline-primary text-dark border">Mẹ & Bé</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        <!-- Product 1 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p1/640/360" class="card-img-top" alt="Sản phẩm 1">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Tai nghe Bluetooth XYZ</h5>
+                    <p class="text-muted small mb-2">Không dây, chống ồn, pin 30 giờ</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫1.250.000</span>
+                        <small class="text-muted ms-2 text-decoration-line-through">₫1.490.000</small>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ★ ☆</small>
+                        <small class="text-muted ms-2">4.0 (256)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Thêm vào giỏ</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal1">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p2/640/360" class="card-img-top" alt="Sản phẩm 2">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Đồng hồ thông minh ABC</h5>
+                    <p class="text-muted small mb-2">Màn hình AMOLED, theo dõi sức khỏe</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫2.499.000</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ★ ★</small>
+                        <small class="text-muted ms-2">5.0 (1.2k)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Mua ngay</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal2">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p3/640/360" class="card-img-top" alt="Sản phẩm 3">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Máy xay sinh tố 2L</h5>
+                    <p class="text-muted small mb-2">Công suất mạnh mẽ, dễ vệ sinh</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫899.000</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ☆ ☆</small>
+                        <small class="text-muted ms-2">3.8 (98)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Thêm vào giỏ</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal3">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p4/640/360" class="card-img-top" alt="Sản phẩm 4">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Túi xách thời trang</h5>
+                    <p class="text-muted small mb-2">Da tổng hợp, nhiều ngăn</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫599.000</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ★ ☆</small>
+                        <small class="text-muted ms-2">4.2 (340)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Thêm vào giỏ</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal4">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p5/640/360" class="card-img-top" alt="Sản phẩm 5">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Máy lọc không khí</h5>
+                    <p class="text-muted small mb-2">Lọc HEPA, vận hành êm</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫1.799.000</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ★ ☆</small>
+                        <small class="text-muted ms-2">4.5 (610)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Mua ngay</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal5">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="https://picsum.photos/seed/p6/640/360" class="card-img-top" alt="Sản phẩm 6">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title mb-1">Bình giữ nhiệt 500ml</h5>
+                    <p class="text-muted small mb-2">Giữ nóng/lạnh, thiết kế nhỏ gọn</p>
+                    <div class="mb-2">
+                        <span class="fw-bold fs-5 text-primary">₫249.000</span>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-warning">★ ★ ★ ★ ★</small>
+                        <small class="text-muted ms-2">4.9 (2.3k)</small>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <button class="btn btn-primary w-100">Thêm vào giỏ</button>
+                        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modal6">Chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (static demo content) -->
+    <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tai nghe Bluetooth XYZ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p1/800/480" class="img-fluid rounded" alt="Tai nghe">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫1.250.000</h4>
+                            <p class="text-muted">Tai nghe Bluetooth XYZ với công nghệ chống ồn chủ động, thiết kế ôm tai thoải mái, thời lượng pin tới 30 giờ và sạc nhanh.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Chống ồn:</strong> Có</li>
+                                <li class="mb-1"><strong>Thời lượng pin:</strong> 30 giờ</li>
+                                <li class="mb-1"><strong>Kết nối:</strong> Bluetooth 5.2</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Thêm vào giỏ</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Đồng hồ thông minh ABC</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p2/800/480" class="img-fluid rounded" alt="Đồng hồ">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫2.499.000</h4>
+                            <p class="text-muted">Màn hình AMOLED sắc nét, theo dõi nhịp tim, giấc ngủ, nhiều mặt đồng hồ tuỳ biến và khả năng chống nước.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Pin:</strong> 7 ngày</li>
+                                <li class="mb-1"><strong>Chống nước:</strong> IP68</li>
+                                <li class="mb-1"><strong>Tính năng:</strong> Thông báo, đo SpO2</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Mua ngay</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Máy xay sinh tố 2L</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p3/800/480" class="img-fluid rounded" alt="Máy xay">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫899.000</h4>
+                            <p class="text-muted">Cối 2L, lưỡi thép không gỉ, nhiều tốc độ, phù hợp xay sinh tố, sinh tố đá.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Công suất:</strong> 800W</li>
+                                <li class="mb-1"><strong>Vật liệu:</strong> Thép không gỉ</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Thêm vào giỏ</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div class="modal fade" id="modal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Túi xách thời trang</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p4/800/480" class="img-fluid rounded" alt="Túi xách">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫599.000</h4>
+                            <p class="text-muted">Thiết kế thanh lịch, nhiều ngăn tiện dụng, phù hợp đi làm hoặc dạo phố.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Chất liệu:</strong> Da tổng hợp</li>
+                                <li class="mb-1"><strong>Kích thước:</strong> 28 x 20 x 10 cm</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Thêm vào giỏ</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div class="modal fade" id="modal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Máy lọc không khí</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p5/800/480" class="img-fluid rounded" alt="Máy lọc">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫1.799.000</h4>
+                            <p class="text-muted">Lọc HEPA, phù hợp phòng 20-40m², vận hành êm và tiết kiệm điện.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Diện tích:</strong> 20-40 m²</li>
+                                <li class="mb-1"><strong>Lọc:</strong> HEPA + than hoạt tính</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Mua ngay</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 -->
+    <div class="modal fade" id="modal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Bình giữ nhiệt 500ml</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <img src="https://picsum.photos/seed/p6/800/480" class="img-fluid rounded" alt="Bình giữ nhiệt">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary">₫249.000</h4>
+                            <p class="text-muted">Giữ nhiệt tốt, nắp kín chống rò rỉ, phù hợp cho đi làm và thể thao.</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><strong>Thể tích:</strong> 500 ml</li>
+                                <li class="mb-1"><strong>Chất liệu:</strong> Thép không gỉ</li>
+                            </ul>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-primary">Thêm vào giỏ</button>
+                                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
