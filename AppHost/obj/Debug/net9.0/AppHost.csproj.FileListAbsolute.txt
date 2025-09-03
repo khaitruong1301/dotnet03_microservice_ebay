@@ -58,3 +58,4 @@
 /Volumes/Cybersoft/dotnet03/MCEbay/AppHost/obj/Debug/net9.0/AppHost.pdb
 /Volumes/Cybersoft/dotnet03/MCEbay/AppHost/obj/Debug/net9.0/AppHost.genruntimeconfig.cache
 /Volumes/Cybersoft/dotnet03/MCEbay/AppHost/obj/Debug/net9.0/ref/AppHost.dll
+/Volumes/Cybersoft/dotnet03/MCEbay/AppHost/obj/Debug/net9.0/AppHost.sourcelink.json

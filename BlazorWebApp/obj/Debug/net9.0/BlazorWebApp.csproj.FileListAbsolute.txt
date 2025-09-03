@@ -41,3 +41,4 @@
 /Volumes/Cybersoft/dotnet03/MCEbay/BlazorWebApp/obj/Debug/net9.0/BlazorWebApp.pdb
 /Volumes/Cybersoft/dotnet03/MCEbay/BlazorWebApp/obj/Debug/net9.0/BlazorWebApp.genruntimeconfig.cache
 /Volumes/Cybersoft/dotnet03/MCEbay/BlazorWebApp/obj/Debug/net9.0/ref/BlazorWebApp.dll
+/Volumes/Cybersoft/dotnet03/MCEbay/BlazorWebApp/obj/Debug/net9.0/BlazorWebApp.sourcelink.json
