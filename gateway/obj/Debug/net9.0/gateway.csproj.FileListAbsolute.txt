@@ -33,3 +33,4 @@
 /Volumes/Cybersoft/dotnet03/MCEbay/gateway/obj/Debug/net9.0/gateway.pdb
 /Volumes/Cybersoft/dotnet03/MCEbay/gateway/obj/Debug/net9.0/gateway.genruntimeconfig.cache
 /Volumes/Cybersoft/dotnet03/MCEbay/gateway/obj/Debug/net9.0/ref/gateway.dll
+/Volumes/Cybersoft/dotnet03/MCEbay/gateway/obj/Debug/net9.0/gateway.sourcelink.json

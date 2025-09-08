@@ -1,7 +1,10 @@
 @page "/login"
+@inject IHttpClientFactory HttpClientFactory
+@inject Blazored.LocalStorage.ILocalStorageService localStorage;
+
 
 <!-- Bootstrap 5 pure HTML login page (no data classes/objects) -->
-<div class="container py-5">
+<div>
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm">
@@ -11,10 +14,11 @@
                         <small class="text-muted">Sign in to continue</small>
                     </div>
 
-                    <form action="#" method="post" novalidate>
+                    <EditForm Model="@userLogin" OnValidSubmit="@HandleValidSubmit" class="container py-5">
                         <div class="mb-3">
                             <label for="inputEmail" class="form-label">Email address</label>
-                            <input type="email" class="form-control" id="inputEmail" placeholder="name@example.com" required>
+                            <input @bind="@userLogin.UserNameOrEmail" type="text" class="form-control" id="inputEmail" placeholder="name@example.com"
+                                required>
                             <div class="invalid-feedback">
                                 Vui lòng nhập email hợp lệ.
                             </div>
@@ -22,7 +26,8 @@
 
                         <div class="mb-3">
                             <label for="inputPassword" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="inputPassword" placeholder="••••••••" required minlength="6">
+                            <input @bind="@userLogin.Password" type="password" class="form-control" id="inputPassword" placeholder="••••••••"
+                                required minlength="6">
                             <div class="invalid-feedback">
                                 Vui lòng nhập mật khẩu (tối thiểu 6 ký tự).
                             </div>
@@ -45,7 +50,7 @@
                         <div class="text-center">
                             <small class="text-muted">Don't have an account? <a href="#">Create one</a></small>
                         </div>
-                    </form>
+                    </EditForm>
                 </div>
             </div>
 
@@ -55,3 +60,34 @@
         </div>
     </div>
 </div>
+
+
+@code {
+    private UserLoginVM userLogin = new UserLoginVM();
+    private HttpClient _httpClient;
+    protected override void OnInitialized()
+    {
+        _httpClient = HttpClientFactory.CreateClient("GateWayApiUser");
+    }
+    private async Task HandleValidSubmit()
+    {
+        // Call the login API here
+        Console.WriteLine($@"Login attempt: {userLogin.UserNameOrEmail}, {userLogin.Password}");
+        //Call api login
+        var response = await _httpClient.PostAsJsonAsync("User/login", userLogin);
+        if (response.IsSuccessStatusCode)
+        {
+            var token = await response.Content.ReadAsStringAsync();
+            //response.token
+            //Lưu token vào localstorage
+            await localStorage.SetItemAsync("accessToken", token);
+            Console.WriteLine("Login successful, token stored in local storage.");
+        }
+        else
+        {
+            Console.WriteLine("Login failed.");
+        }
+
+
+    }
+}

@@ -1,14 +1,95 @@
 using Microsoft.EntityFrameworkCore;
 using IdentityService.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using System.Security.Claims;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddSwaggerGen();             
+  
 
 //entity framework
 builder.Services.AddDbContext<UserContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("UserDbService")));
+
+//Build jwt service
+
+//Service jwt
+//Thêm middleware authentication
+var privateKey = builder.Configuration["jwt:Serect-Key"];
+var Issuer = builder.Configuration["jwt:Issuer"];
+var Audience = builder.Configuration["jwt:Audience"];
+// Thêm dịch vụ Authentication vào ứng dụng, sử dụng JWT Bearer làm phương thức xác thực
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    // Thiết lập các tham số xác thực token
+    options.TokenValidationParameters = new TokenValidationParameters()
+    {
+        // Kiểm tra và xác nhận Issuer (nguồn phát hành token)
+        ValidateIssuer = true,
+        ValidIssuer = Issuer, // Biến `Issuer` chứa giá trị của Issuer hợp lệ
+                              // Kiểm tra và xác nhận Audience (đối tượng nhận token)
+        ValidateAudience = true,
+        ValidAudience = Audience, // Biến `Audience` chứa giá trị của Audience hợp lệ
+                                  // Kiểm tra và xác nhận khóa bí mật được sử dụng để ký token
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(privateKey)),
+        // Sử dụng khóa bí mật (`privateKey`) để tạo SymmetricSecurityKey nhằm xác thực chữ ký của token
+        // Giảm độ trễ (skew time) của token xuống 0, đảm bảo token hết hạn chính xác
+        ClockSkew = TimeSpan.Zero,
+        // Xác định claim chứa vai trò của user (để phân quyền)
+        RoleClaimType = ClaimTypes.Role,
+        // Xác định claim chứa tên của user
+        NameClaimType = ClaimTypes.Name,
+        // Kiểm tra thời gian hết hạn của token, không cho phép sử dụng token hết hạn
+        ValidateLifetime = true
+    };
+});
+
+
+
+// Thêm dịch vụ Authorization để hỗ trợ phân quyền người dùng
+builder.Services.AddAuthorization();
+
+
+//add jwt service (tự viết)
+builder.Services.AddScoped<JwtAuthService>();
+//swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "My API", Version = "v1" });
+
+    // 🔥 Thêm hỗ trợ Authorization header tất cả api
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Nhập token vào ô bên dưới theo định dạng: Bearer {token}"
+    });
+
+    // 🔥 Định nghĩa yêu cầu sử dụng Authorization trên từng api
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            new string[] {}
+        }
+    });
+});
 
 var app = builder.Build();
 
@@ -17,5 +98,10 @@ app.UseSwaggerUI();
 app.MapControllers();
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication(); // Sử dụng middleware xác thực
+app.UseAuthorization();  // Sử dụng middleware phân quyền
+
+
 app.Run();
 
