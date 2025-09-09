@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using BlazorWebApp.Data;
 using Blazored.LocalStorage;
+using BlazorWebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,8 +30,17 @@ builder.Services.AddHttpClient("GateWayApiUser", client =>
 });
 
 
+builder.Services.AddHttpClient("GateWayApiOrder", client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7076/order-service/api/");
+});
+
 //Add service blazor storage
 builder.Services.AddBlazoredLocalStorage();
+//add product order service
+builder.Services.AddScoped<ProductOrderService>();
+
+
 
 var app = builder.Build();
 

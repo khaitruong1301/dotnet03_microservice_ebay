@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using IdentityService.Models;
 using IdentityService.DTO;
 using EbayProject.Api.Helpers;
+using Microsoft.AspNetCore.Authorization;
 //using OrderService.Models;
 
 namespace OrderService.Controllers
@@ -56,7 +57,7 @@ namespace OrderService.Controllers
         }
 
         [HttpPost("Login")]
-        public async Task<ActionResult> Login([FromBody]UserLoginDTO user)
+        public async Task<ActionResult> Login([FromBody] UserLoginDTO user)
         {
             //Check username or email 
             var userCheck = await _context.Users.FirstOrDefaultAsync(x => x.Username == user.UserNameOrEmail || x.Email == user.UserNameOrEmail);
@@ -74,6 +75,33 @@ namespace OrderService.Controllers
             //lấy thông tin jwt service từ DI
             var token = _jwtAuthService.GenerateToken(userCheck);
             return Ok(token);
+        }
+
+
+        [HttpPost("GetUserId")]
+        [Authorize]
+        public async Task<ActionResult> GetUserId()
+        {
+            try
+            {
+                var authHeader = Request.Headers["Authorization"].ToString();
+                if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer "))
+                {
+                    return BadRequest("Invalid token");
+                }
+                authHeader = authHeader.Substring("Bearer ".Length).Trim();
+                string userName = _jwtAuthService.DecodePayloadToken(authHeader);
+                var user = await _context.Users.FirstOrDefaultAsync(x => x.Username == userName);
+                if (user != null)
+                {
+                    return Ok(user.Id);
+                }
+                return BadRequest("Invalid token");
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
      
 

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using ProductService.Kafka;
 using ProductService.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +23,10 @@ builder.Services.AddCors(options =>
 //entity framework
 builder.Services.AddDbContext<ProductDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("ProductDbService")));
+
+//Gắn background service cho kafka consumer
+builder.Services.AddHostedService<KafkaConsumer>();
+
 
 var app = builder.Build();
 
